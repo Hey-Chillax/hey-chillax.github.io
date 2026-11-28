@@ -623,6 +623,9 @@ figure.fig .fig-body { border-color: var(--line-soft); box-shadow: none; }
 .site-footer .wrap { justify-content: center; }
 
 /* ---------- charts (inline SVG; colours come from the tokens above) ---------- */
+/* Figures are English only and laid out from glyph widths without letter-spacing, so they must not inherit the
+   Chinese page's body letter-spacing (0.01em), which widens every label and runs long titles into their subtitles. */
+.viz, .dg { letter-spacing: normal; }
 .viz text { font-family: "YZ Sans", var(--sans); fill: var(--ink-2); }
 .viz .t-muted { fill: var(--muted); }
 .viz .t-faint { fill: var(--faint); }
