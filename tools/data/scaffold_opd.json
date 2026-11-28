@@ -6,7 +6,8 @@
   "sft": 37.97,
   "opd_40": 40.73,
   "takeover_40": 46.43,
-  "takeover_conclude_40": 46.89
+  "takeover_conclude_40": 46.89,
+  "takeover_40_grpo_30": 49.72
  },
  "budget": {
   "tokens": [
@@ -622,6 +623,11 @@
    "takeover_40": 15.4,
    "grpo_30": 20.0,
    "total": 52.4
+  },
+  "skip_sft": {
+   "takeover_40": 13.2,
+   "grpo_30": 22.4,
+   "total": 35.6
   }
  },
  "pipeline_avg4": {
@@ -629,5 +635,249 @@
   "sft": 37.97,
   "takeover_40": 42.56,
   "grpo_30": 46.57
+ },
+ "passk": {
+  "note": "AIME 2024-26 pooled (90 problems): 16 samples per problem (the base model 32), unbiased pass@k, T = 1.0, 32k budget. pass@16 x 90 = problems solved at least once in 16 samples (solved16). pairs: paired difference A - B and its standard error; only_a / only_b = problems solved within 16 samples by one model only (expected counts). From relay_opd_resume_measured.md section 2 (notes/figures/17b_plot_data.json, passk). takeover = Scaffold-OPD without the concluding trigger; grpo_60 = 128 problems x 8 per step; pipeline_* = the SFT -> Scaffold-OPD -> GRPO pipeline; takeover_40_grpo_30 = the same GRPO on failures after Scaffold-OPD from the base (job 307050).",
+  "k": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "problems": 90,
+  "aime": {
+   "base": [
+    9.65,
+    14.03,
+    18.79,
+    24.2,
+    31.28
+   ],
+   "grpo_60": [
+    15.28,
+    20.7,
+    26.47,
+    32.4,
+    36.67
+   ],
+   "sft": [
+    22.85,
+    32.08,
+    41.87,
+    50.98,
+    58.89
+   ],
+   "opd_40": [
+    25.62,
+    33.97,
+    42.18,
+    49.81,
+    56.67
+   ],
+   "takeover_40": [
+    32.64,
+    42.88,
+    52.45,
+    60.72,
+    68.89
+   ],
+   "takeover_60": [
+    29.38,
+    38.43,
+    46.77,
+    54.06,
+    61.11
+   ],
+   "takeover_40_grpo_30": [
+    36.39,
+    45.03,
+    52.66,
+    59.71,
+    65.56
+   ],
+   "pipeline_takeover_40": [
+    27.78,
+    37.05,
+    46.47,
+    54.89,
+    61.11
+   ],
+   "pipeline_grpo_30": [
+    32.29,
+    40.39,
+    47.82,
+    54.28,
+    58.89
+   ]
+  },
+  "solved16": {
+   "base": 28.2,
+   "grpo_60": 33.0,
+   "sft": 53.0,
+   "opd_40": 51.0,
+   "takeover_40": 62.0,
+   "takeover_60": 55.0,
+   "takeover_40_grpo_30": 59.0,
+   "pipeline_takeover_40": 55.0,
+   "pipeline_grpo_30": 53.0
+  },
+  "pairs": {
+   "grpo_60-base": {
+    "pass1": [
+     5.62,
+     1.28
+    ],
+    "pass16": [
+     5.39,
+     3.17
+    ],
+    "only_a": 8.9,
+    "only_b": 4.0
+   },
+   "sft-base": {
+    "pass1": [
+     13.19,
+     2.04
+    ],
+    "pass16": [
+     27.61,
+     5.05
+    ],
+    "only_a": 28.4,
+    "only_b": 3.5
+   },
+   "opd_40-base": {
+    "pass1": [
+     15.97,
+     2.42
+    ],
+    "pass16": [
+     25.39,
+     4.4
+    ],
+    "only_a": 24.3,
+    "only_b": 1.5
+   },
+   "takeover_40-base": {
+    "pass1": [
+     22.99,
+     2.75
+    ],
+    "pass16": [
+     37.61,
+     4.81
+    ],
+    "only_a": 34.8,
+    "only_b": 1.0
+   },
+   "takeover_40-opd_40": {
+    "pass1": [
+     7.01,
+     1.25
+    ],
+    "pass16": [
+     12.22,
+     4.13
+    ],
+    "only_a": 13.0,
+    "only_b": 2.0
+   },
+   "takeover_60-takeover_40": {
+    "pass1": [
+     -3.26,
+     1.17
+    ],
+    "pass16": [
+     -7.78,
+     3.25
+    ],
+    "only_a": 1.0,
+    "only_b": 8.0
+   },
+   "pipeline_grpo_30-pipeline_takeover_40": {
+    "pass1": [
+     4.51,
+     1.4
+    ],
+    "pass16": [
+     -2.22,
+     3.86
+    ],
+    "only_a": 5.0,
+    "only_b": 7.0
+   },
+   "takeover_40_grpo_30-takeover_40": {
+    "pass1": [
+     3.75,
+     1.4
+    ],
+    "pass16": [
+     -3.33,
+     2.47
+    ],
+    "only_a": 1.0,
+    "only_b": 4.0
+   },
+   "pipeline_grpo_30-takeover_40": {
+    "pass1": [
+     -0.35,
+     1.37
+    ],
+    "pass16": [
+     -10.0,
+     4.2
+    ],
+    "only_a": 3.0,
+    "only_b": 12.0
+   },
+   "takeover_40_grpo_30-pipeline_grpo_30": {
+    "pass1": [
+     4.1,
+     1.51
+    ],
+    "pass16": [
+     6.67,
+     3.81
+    ],
+    "only_a": 9.0,
+    "only_b": 3.0
+   }
+  }
+ },
+ "skip_sft": {
+  "note": "Scaffold-OPD (without the concluding trigger) for 40 steps from the base, then the same GRPO on failures as the pipeline (30 steps, 32 problems x 8 per step); job 307050, relay_opd_resume_measured.md section 5. bench4 = MATH-500, AIME24, AIME25, AIME26. paired: 4-benchmark average, A - B and its standard error.",
+  "bench4": {
+   "takeover_40": [
+    87.8,
+    40.83,
+    28.96,
+    28.12
+   ],
+   "grpo_30": [
+    89.7,
+    44.79,
+    32.71,
+    31.67
+   ]
+  },
+  "avg4": {
+   "takeover_40": 46.43,
+   "grpo_30": 49.72
+  },
+  "paired": {
+   "grpo_30-takeover_40": [
+    3.29,
+    1.08
+   ],
+   "grpo_30-pipeline_grpo_30": [
+    3.15,
+    1.16
+   ],
+   "pipeline_grpo_30-takeover_40": [
+    0.14,
+    1.05
+   ]
+  }
  }
 }

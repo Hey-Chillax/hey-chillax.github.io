@@ -26,8 +26,8 @@ from figlib import LG, ROOT, SM  # noqa: E402
 
 PAGES = {
     'index.html': ['card-opd', 'card-scr'],
-    'projects/scaffold-opd.html': ['opd-pipeline', 'opd-takeover', 'opd-methods', 'opd-budget', 'opd-training', 'opd-compute'],
-    'projects/stepcredit-rl.html': ['scr-pipeline', 'scr-steplevel', 'scr-sft-rl', 'scr-vs-grpo', 'scr-updates', 'scr-hotpotqa'],
+    'projects/scaffold-opd.html': ['opd-pipeline', 'opd-takeover', 'opd-methods', 'opd-budget', 'opd-training', 'opd-passk', 'opd-compute'],
+    'projects/stepcredit-rl.html': ['scr-pipeline', 'scr-steplevel', 'scr-sft-rl', 'scr-vs-grpo', 'scr-updates', 'scr-noop', 'scr-hotpotqa'],
 }
 
 

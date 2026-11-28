@@ -113,6 +113,14 @@ FIGS = {name: (final(name), TABLES.get(name)) for name in PICKS3}
 import d_final  # noqa: E402
 for _name, _fn in d_final.FINAL.items():
     FIGS[_name] = (_fn, TABLES.get(_name))
+# 2026-11-28: three more rounds each for the new opd-passk, the redrawn opd-compute (with the route that skips SFT;
+# its data table is replaced too) and the new scr-noop (loop penalty and observation memory):
+# tools/lab/e_opd1.py–e_opd3.py and e_scr1.py–e_scr3.py.
+import e_opd_final  # noqa: E402
+import e_scr_final  # noqa: E402
+for _mod in (e_opd_final, e_scr_final):
+    for _name, _fn in _mod.FINAL.items():
+        FIGS[_name] = (_fn, _mod.TABLES.get(_name))
 CARDS = {'card-opd', 'card-scr'}
 DRAWIO_FIGS = {'opd-takeover', 'scr-steplevel', 'opd-pipeline', 'scr-pipeline', 'card-opd', 'card-scr'}   # drawn in tools/drawio (2026-11-17)
 WIDE = {'opd-takeover': 880, 'scr-steplevel': 880}   # framework figures are drawn wider than the charts
