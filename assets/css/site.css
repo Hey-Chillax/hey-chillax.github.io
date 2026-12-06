@@ -322,16 +322,24 @@ ul.plain li::marker { color: var(--accent); }
 /* ---------- project pages ---------- */
 .article-wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; display: grid; grid-template-columns: minmax(0, 1fr); }
 .article { max-width: 820px; width: 100%; margin: 0 auto; }
-.toc-side { display: none; position: sticky; top: 92px; align-self: start; margin-top: 150px; font-size: 14px; }
-@media (min-width: 1180px) {
-  .article-wrap { grid-template-columns: 200px minmax(0, 820px); gap: 48px; justify-content: center; }
-  .article { margin: 0; }
-  .toc-side { display: block; }
+.toc-side { display: none; position: sticky; top: 92px; align-self: start; margin-top: 150px; font-size: 15.5px; }   /* 14 -> 15.5 px (12-06, user) */
+/* 2026-12-06: the article stays centred at every width. The side contents (200 px) sit in the left margin next to it and
+   only appear once that margin can hold them: 3 columns 1fr | 820 | 1fr with 48-px gaps and 22-px padding need
+   2 x (200 + 48) + 820 + 44 = 1360 px. Below that the article's own contents row (.article .toc) shows instead.
+   Before, contents and article were centred together, which put the article 124 px right of the centre. */
+@media (min-width: 1360px) {
+  .article-wrap { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 820px) minmax(0, 1fr); column-gap: 48px; }
+  .toc-side { display: block; grid-column: 1; grid-row: 1; justify-self: end; width: 200px; }
+  .article { grid-column: 2; grid-row: 1; margin: 0; }
   .article .toc { display: none; }
 }
-.toc-side .label { font: 600 11.5px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+/* the project pages' header spans the article's width, so the name and the language button line up with its edges */
+.site-header .wrap.wrap-article { max-width: calc(820px + 44px); }
+.nav a[aria-current="page"] { color: var(--accent); background: var(--accent-wash); }
+.nav .nav-sep { width: 1px; align-self: stretch; margin: 8px 6px; background: var(--line); }
+.toc-side .label { font: 600 12.5px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
 .toc-side ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
-.toc-side a { display: block; padding: 5px 0 5px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); }
+.toc-side a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); }
 .toc-side a:hover { color: var(--accent); text-decoration: none; }
 .toc-side a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
 .crumbs { margin: 30px 0 0; font-size: 14.5px; }
@@ -349,7 +357,7 @@ ul.plain li::marker { color: var(--accent); }
 .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); text-decoration: none; }
 .btn .icon, .btn .icon.solid { width: 16px; height: 16px; }
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-.toc a { display: inline-block; font-size: 13.5px; padding: 2px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+.toc a { display: inline-block; font-size: 14.5px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
 .toc a:hover { border-color: var(--accent-line); color: var(--accent); text-decoration: none; }
 .keystats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; }
 @media (max-width: 680px) { .keystats { grid-template-columns: minmax(0, 1fr); } }

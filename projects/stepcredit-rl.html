@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/NotoSerif-Regular.subset.woff2?v=20261206b" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/YZSans-Regular.woff2?v=20261206b" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261206b">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261206c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,11 +34,13 @@
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
 </svg>
 <header class="site-header">
-  <div class="wrap">
+  <div class="wrap wrap-article">
     <a class="brand" href="../index.html"><span lang="en">Yi Zhang<span class="alt-name">张益</span></span><span lang="zh-CN">张益<span class="alt-name">Yi Zhang</span></span></a>
     <nav class="nav" aria-label="Pages">
-      <a href="../index.html#projects"><span lang="en">Projects</span><span lang="zh-CN">项目</span></a>
       <a href="scaffold-opd.html">Scaffold-OPD</a>
+      <a href="stepcredit-rl.html" aria-current="page">StepCredit-RL</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="../files/Yi_Zhang_CV_zh.pdf"><span lang="en">CV (Chinese)</span><span lang="zh-CN">简历</span></a>
     </nav>
     <button class="lang-toggle" type="button"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
   </div>
@@ -53,7 +55,7 @@
       <li><a href="#setup"><span lang="en">Setup</span><span lang="zh-CN">实验设置</span></a></li>
       <li><a href="#results"><span lang="en">Results</span><span lang="zh-CN">结果</span></a></li>
       <li><a href="#analysis"><span lang="en">Analysis</span><span lang="zh-CN">分析</span></a></li>
-      <li><a href="#references"><span lang="en">References</span><span lang="zh-CN">出处</span></a></li>
+      <li><a href="#references"><span lang="en">References</span><span lang="zh-CN">参考</span></a></li>
     </ol>
   </nav>
 
@@ -85,7 +87,7 @@
         <li><a href="#setup"><span lang="en">Setup</span><span lang="zh-CN">实验设置</span></a></li>
         <li><a href="#results"><span lang="en">Results</span><span lang="zh-CN">结果</span></a></li>
         <li><a href="#analysis"><span lang="en">Analysis</span><span lang="zh-CN">分析</span></a></li>
-        <li><a href="#references"><span lang="en">References</span><span lang="zh-CN">出处</span></a></li>
+        <li><a href="#references"><span lang="en">References</span><span lang="zh-CN">参考</span></a></li>
       </ul>
     </header>
 
@@ -312,7 +314,7 @@
     </section>
 
     <section id="references">
-      <h2 class="section-title"><span class="badge-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span lang="en">References</span><span lang="zh-CN">出处</span><span class="kicker">References</span></h2>
+      <h2 class="section-title"><span class="badge-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><span lang="en">References</span><span lang="zh-CN">参考</span><span class="kicker">References</span></h2>
       <ol class="refs">
         <li><span lang="en">The training framework is adapted from</span><span lang="zh-CN">训练框架改编自</span> Agent-R1: M. Cheng et al. <a href="https://arxiv.org/abs/2511.14460">Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning</a>. arXiv:2511.14460</li>
         <li><span lang="en">The step-level advantage is adapted from</span><span lang="zh-CN">步级优势改编自</span> GiGPO: L. Feng et al. <a href="https://arxiv.org/abs/2505.10978">Group-in-Group Policy Optimization for LLM Agent Training</a>. NeurIPS 2025</li>
