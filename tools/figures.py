@@ -121,6 +121,11 @@ import e_scr_final  # noqa: E402
 for _mod in (e_opd_final, e_scr_final):
     for _name, _fn in _mod.FINAL.items():
         FIGS[_name] = (_fn, _mod.TABLES.get(_name))
+# 2026-12-06: the two WebShop figures (scr-webshop, scr-webshop-buy), a first drawing and six rounds each in
+# tools/lab/f_ws1.py ... f_ws6.py; finals and data tables in tools/lab/f_ws_final.py.
+import f_ws_final  # noqa: E402
+for _name, _fn in f_ws_final.FINAL.items():
+    FIGS[_name] = (_fn, f_ws_final.TABLES.get(_name))
 CARDS = {'card-opd', 'card-scr'}
 DRAWIO_FIGS = {'opd-takeover', 'scr-steplevel', 'opd-pipeline', 'scr-pipeline', 'card-opd', 'card-scr'}   # drawn in tools/drawio (2026-11-17)
 WIDE = {'opd-takeover': 880, 'scr-steplevel': 880}   # framework figures are drawn wider than the charts

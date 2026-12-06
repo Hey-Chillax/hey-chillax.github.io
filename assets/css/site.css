@@ -3,17 +3,23 @@
    Fonts (2026-11-18, the user's pick "G"): the page text is set in YZ Text / YZ Text SC, subsets of Noto Serif and
    Noto Serif SC (tools/make_assets.py --text-fonts; rerun it after adding Chinese text). Charts use YZ Sans (a renamed
    subset of Adobe Source Sans 3, whose widths tools/figlib.py lays text out with); YZ Hand is Comic Neue, used only inside
-   method diagrams (all SIL OFL 1.1, see assets/fonts). Figures use the series and tone tokens below. */
+   method diagrams (all SIL OFL 1.1, see assets/fonts). Figures use the series and tone tokens below.
+   2026-12-06: Noto Serif has no arrows or math operators, and Noto Serif SC draws them full-width (← → ≈ ≤ one em wide
+   between Latin words), so "YZ Text Symbols" (the Source Serif 4 subsets YZSerif-*.woff2, loaded only for those
+   characters through unicode-range) sits between the two. Every font URL carries ?v=<date>: change it whenever the
+   subsets are rebuilt, or browsers keep the old files and show the new characters in a fallback font. */
 
-@font-face { font-family: "YZ Text"; src: url("../fonts/NotoSerif-Regular.subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "YZ Text"; src: url("../fonts/NotoSerif-Italic.subset.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "YZ Text"; src: url("../fonts/NotoSerif-SemiBold.subset.woff2") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "YZ Text SC"; src: url("../fonts/NotoSerifSC-Regular.subset.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "YZ Text SC"; src: url("../fonts/NotoSerifSC-SemiBold.subset.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
-@font-face { font-family: "YZ Sans"; src: url("../fonts/YZSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "YZ Sans"; src: url("../fonts/YZSans-Semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "YZ Hand"; src: url("../fonts/ComicNeue-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "YZ Hand"; src: url("../fonts/ComicNeue-Bold.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "YZ Text"; src: url("../fonts/NotoSerif-Regular.subset.woff2?v=20261206b") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "YZ Text"; src: url("../fonts/NotoSerif-Italic.subset.woff2?v=20261206b") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "YZ Text"; src: url("../fonts/NotoSerif-SemiBold.subset.woff2?v=20261206b") format("woff2"); font-weight: 500 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "YZ Text Symbols"; src: url("../fonts/YZSerif-Regular.woff2?v=20261206b") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+2190-2199, U+2212, U+2248, U+2260, U+2264-2265; }
+@font-face { font-family: "YZ Text Symbols"; src: url("../fonts/YZSerif-Semibold.woff2?v=20261206b") format("woff2"); font-weight: 500 800; font-display: swap; unicode-range: U+2190-2199, U+2212, U+2248, U+2260, U+2264-2265; }
+@font-face { font-family: "YZ Text SC"; src: url("../fonts/NotoSerifSC-Regular.subset.woff2?v=20261206b") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "YZ Text SC"; src: url("../fonts/NotoSerifSC-SemiBold.subset.woff2?v=20261206b") format("woff2"); font-weight: 500 800; font-display: swap; }
+@font-face { font-family: "YZ Sans"; src: url("../fonts/YZSans-Regular.woff2?v=20261206b") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "YZ Sans"; src: url("../fonts/YZSans-Semibold.woff2?v=20261206b") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "YZ Hand"; src: url("../fonts/ComicNeue-Regular.woff2?v=20261206b") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "YZ Hand"; src: url("../fonts/ComicNeue-Bold.woff2?v=20261206b") format("woff2"); font-weight: 600 700; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -40,6 +46,7 @@
   --series-3: #a7adb6;
   --series-4: #8a63b5;
   --series-5: #4e9338;
+  --series-6: #2a9d8f;
   --series-red: #c8524a;
   --series-1-wash: rgba(59, 115, 185, 0.12);
   --series-2-wash: rgba(201, 116, 26, 0.12);
@@ -54,8 +61,8 @@
   --axis: #c5cad2;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
   --shadow-md: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(20, 40, 80, 0.08);
-  --sans: "YZ Text", "YZ Text SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-  --serif: "YZ Text", "YZ Text SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "YZ Text", "YZ Text Symbols", "YZ Text SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --serif: "YZ Text", "YZ Text Symbols", "YZ Text SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "JetBrains Mono", monospace;
   --radius: 12px;
   --wrap: 920px;
@@ -86,6 +93,7 @@
     --series-3: #6a717c;
     --series-4: #9a7bcb;
     --series-5: #5e9e48;
+    --series-6: #36ad8a;
     --series-red: #d9736b;
     --series-1-wash: rgba(91, 143, 214, 0.18);
     --series-2-wash: rgba(201, 128, 38, 0.18);
@@ -663,6 +671,9 @@ figure.fig .fig-body { border-color: var(--line-soft); box-shadow: none; }
 .viz text.math, .viz.hand text.math { font-family: "Times New Roman", "Noto Serif", "Noto Serif CJK SC", serif; font-style: italic; }
 .viz .s4 { fill: var(--series-4); } .viz .s5 { fill: var(--series-5); } .viz .s-red { fill: var(--series-red); }
 .viz .l4 { stroke: var(--series-4); } .viz .l5 { stroke: var(--series-5); } .viz .l-red { stroke: var(--series-red); }
+/* teal (2026-12-06): expert SFT -> StepCredit-RL in the WebShop charts; passes the dataviz palette check next to
+   series 1 and 2 in both themes, where green (series 5) does not next to orange */
+.viz .s6 { fill: var(--series-6); } .viz .l6 { stroke: var(--series-6); }
 .viz .dash { stroke-dasharray: 5 4; }
 .viz .ink { fill: var(--ink); } .viz .ink-line { stroke: var(--ink-2); fill: none; }
 .viz .pn-blue { fill: var(--tn-blue); stroke: var(--ln-blue); stroke-width: 1.2; } .viz .fl-blue { fill: var(--tn-blue); } .viz .ln-blue { stroke: var(--ln-blue); fill: none; } .viz .tx-blue { fill: var(--tx-blue); }

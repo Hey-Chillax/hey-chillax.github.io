@@ -25,8 +25,10 @@ LIGHT_TO_VAR = {}
 for _name, (_light, _dark) in VARS.items():
     assert _light.lower() not in LIGHT_TO_VAR, ('two names share a light colour', _name, LIGHT_TO_VAR.get(_light.lower()))
     LIGHT_TO_VAR[_light.lower()] = _name
-HAND_STACK = "'YZ Hand', 'Comic Neue', 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
-MATH_STACK = "'Times New Roman', Times, 'Liberation Serif', serif"
+# 2026-12-06: 'YZ Sans' (Source Sans 3) right after Comic Neue, so the symbols Comic Neue lacks (→ ≈ ×) come from a site
+# font instead of whatever the system has; 'YZ Text SC' after Times for the ones Times lacks (⋯).
+HAND_STACK = "'YZ Hand', 'Comic Neue', 'YZ Sans', 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif"
+MATH_STACK = "'Times New Roman', Times, 'Liberation Serif', 'YZ Text SC', serif"
 unknown = set()
 
 

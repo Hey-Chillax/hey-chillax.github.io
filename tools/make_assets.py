@@ -120,12 +120,38 @@ def page_chars():
     return ''.join(sorted(chars)) + '（）：；、，。！？“”‘’《》【】—…·'
 
 
+def all_page_chars():
+    """Every character in the pages' source (text, attributes and inline figures)."""
+    chars = set()
+    for page in [ROOT / 'index.html', *sorted((ROOT / 'projects').glob('*.html'))]:
+        chars |= set(html.unescape(page.read_text(encoding='utf-8')))
+    return {c for c in chars if not c.isspace()}
+
+
+def text_font_split():
+    """2026-12-06: symbols below U+2E80 that the pages use go into the Latin subset when Noto Serif has them (γ τ ₂)
+    and into the CJK subset when only Noto Serif CJK has them (← → ①–⑤ ≈ − ≤ ⋯). Before, the Latin subset was cut
+    to LATIN and the CJK subset to characters from U+2E80 up, so these fell back to the visitor's system fonts."""
+    from fontTools.ttLib import TTFont
+    latin_cmap = TTFont(str(NOTO / 'NotoSerif-Regular.ttf')).getBestCmap()
+    extra_latin, extra_cjk = set(), set()
+    for c in all_page_chars():
+        cp = ord(c)
+        if cp < 0x80 or cp >= 0x2e80:
+            continue
+        (extra_latin if cp in latin_cmap else extra_cjk).add(c)
+    return extra_latin, extra_cjk
+
+
 def build_text_fonts():
     """The page text face "YZ Text" / "YZ Text SC": subsets of Noto Serif and Noto Serif SC (SIL OFL 1.1)."""
     FONTS.mkdir(parents=True, exist_ok=True)
+    extra_latin, extra_cjk = text_font_split()
+    unicodes = LATIN + ''.join(f',U+{ord(c):04X}' for c in sorted(extra_latin))
+    print(f'extra Latin-face symbols: {"".join(sorted(extra_latin))}; symbols for the CJK face: {"".join(sorted(extra_cjk))}')
     for style in ('Regular', 'Italic', 'SemiBold'):
-        subset(NOTO / f'NotoSerif-{style}.ttf', FONTS / f'NotoSerif-{style}.subset.woff2', unicodes=LATIN)
-    chars = page_chars()
+        subset(NOTO / f'NotoSerif-{style}.ttf', FONTS / f'NotoSerif-{style}.subset.woff2', unicodes=unicodes)
+    chars = page_chars() + ''.join(sorted(extra_cjk))
     print(f'text CJK characters: {len(chars)}')
     for style in ('Regular', 'SemiBold'):
         src = NOTO_CJK / f'NotoSerifCJK-{style}.ttc'

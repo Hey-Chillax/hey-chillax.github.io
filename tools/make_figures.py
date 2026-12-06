@@ -27,7 +27,7 @@ from figlib import LG, ROOT, SM  # noqa: E402
 PAGES = {
     'index.html': ['card-opd', 'card-scr'],
     'projects/scaffold-opd.html': ['opd-pipeline', 'opd-takeover', 'opd-methods', 'opd-budget', 'opd-training', 'opd-passk', 'opd-compute'],
-    'projects/stepcredit-rl.html': ['scr-pipeline', 'scr-steplevel', 'scr-sft-rl', 'scr-vs-grpo', 'scr-updates', 'scr-noop', 'scr-hotpotqa'],
+    'projects/stepcredit-rl.html': ['scr-pipeline', 'scr-steplevel', 'scr-sft-rl', 'scr-vs-grpo', 'scr-updates', 'scr-noop', 'scr-webshop', 'scr-webshop-buy', 'scr-hotpotqa'],
 }
 
 
@@ -103,7 +103,7 @@ PALETTES = {   # the .viz colour tokens of assets/css/site.css, light and dark
     'light': dict(ink='#1a1f26', ink2='#444d59', muted='#5e6773', faint='#8a919c', accent='#2d5a96', on='#ffffff',
                   s1='#3b73b9', s2='#c9741a', s3='#a7adb6', bg='#ffffff', bg_soft='#f5f7fa', line='#e3e7ec',
                   accent_soft='#eef3fa', grid='#eaedf1', axis='#c5cad2', wash1=('#3b73b9', '0.12'), wash2=('#c9741a', '0.12'),
-                  s4='#8a63b5', s5='#4e9338', sred='#c8524a',
+                  s4='#8a63b5', s5='#4e9338', s6='#2a9d8f', sred='#c8524a',
                   tones={'blue': ('#e4edf8', '#8caedc', '#2c5c99'), 'orange': ('#fbebd8', '#dfa864', '#9a5a12'),
                          'purple': ('#efe8f6', '#b39bd3', '#6e4a96'), 'green': ('#e3f0dd', '#93c27e', '#3d7529'),
                          'red': ('#fbe3e1', '#de9a94', '#a6413a'), 'yellow': ('#fff4cf', '#ddbf5e', '#856a0e'),
@@ -111,7 +111,7 @@ PALETTES = {   # the .viz colour tokens of assets/css/site.css, light and dark
     'dark': dict(ink='#e8eaed', ink2='#bcc2cb', muted='#8f97a2', faint='#727a85', accent='#8db1e6', on='#111317',
                  s1='#5b8fd6', s2='#c98026', s3='#6a717c', bg='#111317', bg_soft='#181b20', line='#2a2f37',
                  accent_soft='#19222f', grid='#23272e', axis='#3b424c', wash1=('#5b8fd6', '0.18'), wash2=('#c98026', '0.18'),
-                 s4='#9a7bcb', s5='#5e9e48', sred='#d9736b',
+                 s4='#9a7bcb', s5='#5e9e48', s6='#36ad8a', sred='#d9736b',
                  tones={'blue': ('#1b2738', '#3f6496', '#a9c6f0'), 'orange': ('#33261a', '#8f6125', '#f0c27e'),
                         'purple': ('#2a2334', '#6f5994', '#cdb8ea'), 'green': ('#1e2b1c', '#4c7a3c', '#a9d898'),
                         'red': ('#36201f', '#9a5550', '#f0a7a0'), 'yellow': ('#352e17', '#8f7a2c', '#ead487'),
@@ -143,8 +143,8 @@ def style_for(theme):
         'leader': {'stroke': p['faint'], 'stroke-width': '1', 'fill': 'none'},
         'tok-s': {'fill': p['s3']}, 'tok-t': {'fill': p['s1']},
         'ring': {'fill': 'none', 'stroke': p['accent'], 'stroke-width': '1.4'},
-        's4': {'fill': p['s4']}, 's5': {'fill': p['s5']}, 's-red': {'fill': p['sred']},
-        'l4': {'stroke': p['s4']}, 'l5': {'stroke': p['s5']}, 'l-red': {'stroke': p['sred']},
+        's4': {'fill': p['s4']}, 's5': {'fill': p['s5']}, 's6': {'fill': p['s6']}, 's-red': {'fill': p['sred']},
+        'l4': {'stroke': p['s4']}, 'l5': {'stroke': p['s5']}, 'l6': {'stroke': p['s6']}, 'l-red': {'stroke': p['sred']},
         'dash': {'stroke-dasharray': '5 4'}, 'ink': {'fill': p['ink']}, 'ink-line': {'stroke': p['ink2'], 'fill': 'none'},
         'math': {'font-family': "'Times New Roman', 'Noto Serif', serif", 'font-style': 'italic'},
         **{f'pn-{k}': {'fill': a, 'stroke': b, 'stroke-width': '1.2'} for k, (a, b, c) in p['tones'].items()},
